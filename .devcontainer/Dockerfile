@@ -3,8 +3,14 @@ FROM node:20
 ARG TZ
 ENV TZ="$TZ"
 
+# Add the Corretto repository for OpenJDK 21
+RUN wget -O - https://apt.corretto.aws/corretto.key | \
+  gpg --dearmor -o /usr/share/keyrings/corretto-keyring.gpg && \
+  echo "deb [signed-by=/usr/share/keyrings/corretto-keyring.gpg] https://apt.corretto.aws stable main" | \
+  tee /etc/apt/sources.list.d/corretto.list
+
 # Install basic development tools and iptables/ipset
-RUN apt update && apt install -y less \
+RUN apt-get update && apt-get install -y less \
   git \
   procps \
   sudo \
@@ -14,12 +20,13 @@ RUN apt update && apt install -y less \
   unzip \
   gnupg2 \
   gh \
-  iptables \
-  ipset \
-  iproute2 \
-  dnsutils \
-  aggregate \
-  jq
+  jq \
+  java-21-amazon-corretto-jdk \
+  maven
+
+# Add JAVA_HOME environment variable
+ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
 # Ensure default node user has access to /usr/local/share
 RUN mkdir -p /usr/local/share/npm-global && \
