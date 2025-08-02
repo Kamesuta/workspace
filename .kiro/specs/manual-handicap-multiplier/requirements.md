@@ -31,25 +31,33 @@
    - `pack.mcmeta` - データパックのメタ情報  
    - `data/pvphandi_players/functions/init.mcfunction` - プレイヤー初期値設定用
 4. WHEN `param.mcfunction` が生成される THEN システムはハンディキャップシステムの初期化コマンドを含める：
-   - `scoreboard objectives add handicap dummy` - ハンディキャップ値用オブジェクト（プレイヤー設定にも使用）
-5. WHERE データパックが有効な状態 THE SYSTEM SHALL プラグインなしでもハンディキャップ機能が動作する
+   - `scoreboard objectives add handicap dummy` - ハンディキャップ値用オブジェクト
+   - `scoreboard objectives add handi_params dummy` - パラメーター管理用オブジェクト
+5. WHEN データパック内に `commands/` ディレクトリが生成される THEN システムはパラメーター実行コマンド用のmcfunctionファイルを配置する
+6. WHERE データパックが有効な状態 THE SYSTEM SHALL プラグインなしでもハンディキャップ機能が動作する
 
 ### 要件3: ハンディキャップ管理コマンド
 **ユーザーストーリー:** 管理者として、プレイヤーのハンディキャップ値とシステムパラメーターを簡単に管理したい。データパックへの永続化により、別ワールドでも設定を再利用できるようにしたい。
 
 #### 受入基準
-1. WHEN 管理者が `/handi <プレイヤー名> <値>` を実行する THEN システムは：
+1. WHEN 管理者が `/handi player <プレイヤー名> <値>` を実行する THEN システムは：
    - 指定プレイヤーの `handicap` スコアボード値を更新する
-   - `pvphandi_players/functions/init.mcfunction` に設定を追記する（例：`scoreboard players set <プレイヤー名> handicap <値>`）
-2. WHEN 管理者が `/handi reset` を実行する THEN システムは全プレイヤーのハンディキャップ値を100にリセットする
-3. IF 管理者が `/handi reload` を実行する THEN システムはデータパックを再読み込みする
-4. WHEN 管理者が `/handi_info <プレイヤー名>` を実行する THEN システムは指定プレイヤーの現在のハンディキャップ値を表示する
-5. IF プレイヤーが `pvphandi.admin` 権限を持っていない THEN システムはこれらのコマンドの実行を拒否する
+   - `pvphandi_players/functions/init.mcfunction` に設定を追記する
+2. WHEN 管理者が `/handi param add <パラメーター名>` を実行する THEN システムは新しいパラメーターを作成する
+3. WHEN 管理者が `/handi param remove <パラメーター名>` を実行する THEN システムは指定パラメーターを削除する
+4. WHEN 管理者が `/handi param list` を実行する THEN システムは全パラメーターと現在値を表示する
+5. WHEN 管理者が `/handi param set <パラメーター名> <値>` を実行する THEN システムはパラメーター値を設定する
+6. WHEN 管理者が `/handi param_cmd <パラメーター名>` を実行する THEN システムはパラメーターの実行コマンドを表示する
+7. WHEN 管理者が `/handi param_cmd <パラメーター名> <コマンド>` を実行する THEN システムはパラメーターの実行コマンドを設定する
+8. WHEN 管理者が `/handi reload` を実行する THEN システムはデータパックを再読み込みする
+9. IF プレイヤーが `pvphandi.admin` 権限を持っていない THEN システムは管理コマンドの実行を拒否する
 
 ### 要件4: プレイヤー向け情報表示
 **ユーザーストーリー:** プレイヤーとして、自分のハンディキャップ状態を確認したい。これにより、現在の戦闘能力を把握できる。
 
 #### 受入基準
-1. WHEN プレイヤーが `/handi_info` を引数なしで実行する THEN システムは自分のハンディキャップ値と適用中の効果を表示する
-2. IF プレイヤーのハンディキャップ値が100以外の場合 THEN システムはタブリストのプレイヤー名に値を表示する（例：[75] PlayerName）
-3. WHEN プレイヤーがダメージを与える/受ける THEN システムは適用された倍率をアクションバーに一時表示する
+1. WHEN プレイヤーが `/handi info` を引数なしで実行する THEN システムは自分のハンディキャップ値と適用中の効果を表示する
+2. WHEN プレイヤーが `/handi info <プレイヤー名>` を実行する THEN システムは指定プレイヤーのハンディキャップ値を表示する
+3. WHERE `/handi info` コマンドは THE SYSTEM SHALL 権限に関係なく誰でも使用可能とする
+4. IF プレイヤーのハンディキャップ値が100以外の場合 THEN システムはタブリストのプレイヤー名に値を表示する（例：[75] PlayerName）
+5. WHEN プレイヤーがダメージを与える/受ける THEN システムは適用された倍率をアクションバーに一時表示する
