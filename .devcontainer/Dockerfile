@@ -22,7 +22,10 @@ RUN apt-get update && apt-get install -y less \
   gh \
   jq \
   java-21-amazon-corretto-jdk \
-  maven
+  maven \
+  python3 \
+  python3-pip \
+  curl
 
 # Add JAVA_HOME environment variable
 ENV JAVA_HOME=/usr/lib/jvm/java-21-amazon-corretto
@@ -72,6 +75,10 @@ RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/
   -a "source /usr/share/doc/fzf/examples/completion.zsh" \
   -a "export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhistory/.bash_history" \
   -x
+
+# Install uv (Python package manager)
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/home/node/.cargo/bin:$PATH"
 
 # Install Claude
 RUN npm install -g @anthropic-ai/claude-code
