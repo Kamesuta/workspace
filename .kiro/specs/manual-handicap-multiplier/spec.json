@@ -2,9 +2,9 @@
   "feature_name": "manual-handicap-multiplier",
   "project_description": "UltimateChickenHorseでは、プレイ中に倍率を調整して、ハンディキャップを加えることで、スキルに差があっても楽しめるようになっています。マイクラのPvPでもハンディキャップを加えて、全員が楽しめるバランスにしたいです。手動で倍率を調整するプラグインをつくりたい",
   "created_at": "2025-07-31T10:47:00Z",
-  "updated_at": "2025-07-31T11:05:00Z",
+  "updated_at": "2025-08-02T00:00:00Z",
   "language": "japanese",
-  "phase": "design-generated",
+  "phase": "tasks-generated",
   "approvals": {
     "requirements": {
       "generated": true,
@@ -12,12 +12,12 @@
     },
     "design": {
       "generated": true,
-      "approved": false
+      "approved": true
     },
     "tasks": {
-      "generated": false,
+      "generated": true,
       "approved": false
     }
   },
-  "ready_for_implementation": false
+  "ready_for_implementation": true
 }
