@@ -52,6 +52,7 @@ Kiro-style Spec Driven Development implementation using claude code slash comman
 
 ### Current Steering Files
 Managed by `/kiro:steering` command. Updates here reflect command changes.
+**Last Updated**: 2025-08-02 - Aligned with manual handicap multiplier specification
 
 ### Active Steering Files
 - `product.md`: Always included - Product context and business objectives

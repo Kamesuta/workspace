@@ -48,20 +48,26 @@ target/
 ### Package Structure
 - **Root Package**: `com.kamesuta.pvphandi`
 - **Sub-packages** (planned):
-  - `commands` - Command handlers and executors
-  - `listeners` - Event listeners for game mechanics
-  - `handicap` - Core handicap calculation logic
-  - `storage` - Player data persistence
-  - `config` - Configuration management
+  - `commands` - Command handlers and executors for /handi commands
+  - `models` - Data models (HandicapData, ParameterData records)
+  - `services` - Business logic services
+    - `HandicapManager` - Scoreboard handicap management
+    - `ParameterManager` - Parameter system management
+    - `DataPackGenerator` - Data pack file generation
   - `utils` - Utility classes and helpers
-  - `api` - Public API for other plugins
 
 ### Class Organization
 - **Main Plugin Class**: `PvPHandicapBalancer` extends `JavaPlugin`
-- **Listeners**: Implement `Listener` interface, one per feature area
-- **Commands**: Implement `CommandExecutor` or `TabExecutor`
-- **Data Classes**: Use records for immutable data structures
-- **Services**: Stateless service classes for business logic
+- **Command Handler**: `HandicapCommandHandler` implements `TabExecutor` for `/handi` commands
+- **Data Models**: Java 21 records for immutable data
+  - `HandicapData` - Player handicap information
+  - `ParameterData` - System parameter configuration
+  - `DataPackFile` - Data pack file structure
+- **Service Classes**: Business logic components
+  - `HandicapManager` - Manages handicap scoreboard
+  - `ParameterManager` - Manages parameter scoreboard and commands
+  - `DataPackGenerator` - Generates and updates data packs
+  - `PlayerInfoService` - Handles player information display
 
 ## File Naming Conventions
 - **Java Classes**: PascalCase (e.g., `HandicapCalculator.java`)
@@ -108,3 +114,35 @@ Imports are organized alphabetically within each group, with static imports at t
 - **Integration Tests**: MockBukkit for plugin functionality
 - **Manual Testing**: Documented test scenarios for in-game verification
 - **Performance Tests**: Benchmarks for handicap calculations
+
+## Generated Data Pack Structure
+The plugin generates two data packs in the world folder:
+
+### System Data Pack (`world/datapacks/pvphandi/`)
+```
+pvphandi/
+├── pack.mcmeta                             # Data pack metadata
+└── data/
+    └── pvphandi/
+        └── functions/
+            ├── param.mcfunction            # Parameter initialization
+            ├── tick.mcfunction             # Per-tick execution
+            └── commands/                   # Parameter command functions
+                └── <param_name>.mcfunction # Individual parameter commands
+```
+
+### Player Data Pack (`world/datapacks/pvphandi_players/`)
+```
+pvphandi_players/
+├── pack.mcmeta                             # Data pack metadata
+└── data/
+    └── pvphandi_players/
+        └── functions/
+            └── init.mcfunction             # Player handicap initialization
+```
+
+### Data Pack Integration
+- **Automatic Generation**: Created on plugin enable, updated on changes
+- **Persistence**: Survives plugin removal, portable between servers
+- **Manual Editing**: Administrators can modify .mcfunction files directly
+- **Hot Reload**: Changes apply with `/reload` or `/handi reload`

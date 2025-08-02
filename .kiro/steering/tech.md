@@ -90,7 +90,22 @@ No specific environment variables required for basic development. Server adminis
 
 ## Plugin Integration Points
 - **Bukkit Event API**: Core event handling system
-- **Command API**: Player and console command processing
+- **Command API**: Player and console command processing with tab completion
+- **Scoreboard API**: Native Minecraft scoreboard manipulation for handicap values
+- **Data Pack API**: File system access for generating Minecraft data packs
 - **Configuration API**: YAML-based configuration management
 - **Scheduler API**: Task scheduling and asynchronous execution
 - **Player Data API**: Access to player statistics and properties
+
+## Key APIs Used
+**Scoreboard Management**:
+- `Scoreboard`: Main interface for scoreboard operations
+- `Objective`: Represents scoreboard objectives (handicap, handi_params)
+- `Score`: Individual player scores within objectives
+- `ScoreboardManager`: Server-wide scoreboard management
+
+**Data Pack Generation**:
+- Java NIO for file operations
+- JSON generation for pack.mcmeta files
+- Minecraft function (.mcfunction) file creation
+- Directory structure management for data pack compliance
